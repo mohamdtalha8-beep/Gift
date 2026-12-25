@@ -73,13 +73,13 @@
       z-index: 25;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at center, rgba(255, 205, 220, 0.32), rgba(40, 8, 16, 0.82));
+      background: radial-gradient(circle at center, rgba(255, 160, 180, 0.34), rgba(52, 6, 18, 0.84));
       transition: opacity 0.65s ease;
     }
     .floral-overlay.active { opacity: 1; }
 
-    /* طبقات الجزيئات */
-    .petals-layer, .hearts-bg, .burst-layer {
+    /* طبقات الجزيئات وانبثاق الجوري */
+    .petals-layer, .hearts-bg, .burst-layer, .rose-bloom-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -87,7 +87,34 @@
     }
     .hearts-bg { z-index: 1; }
     .petals-layer { z-index: 2; perspective: 700px; }
+    .rose-bloom-layer { z-index: 28; }
     .burst-layer { z-index: 70; }
+
+    .bloom-rose {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 14px 28px rgba(45, 0, 12, 0.62));
+      animation: rosePopOut var(--dur, 1.55s) cubic-bezier(.14,.86,.24,1) var(--delay, 0s) forwards;
+    }
+    @keyframes rosePopOut {
+      0% {
+        transform: translate(-50%, -50%) scale(0.08) rotate(calc(var(--rot) * -0.5));
+        opacity: 0;
+      }
+      22% {
+        opacity: 1;
+      }
+      72% {
+        opacity: 0.96;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc)) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
 
     .rose-petal {
       position: absolute;
@@ -514,7 +541,7 @@
     @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .rose-petal, .float-heart, .burst-heart, .wax-seal, .hearts-top, .song-cover.spin, .eq span {
+      .rose-petal, .float-heart, .burst-heart, .bloom-rose, .wax-seal, .hearts-top, .song-cover.spin, .eq span {
         animation: none !important;
       }
     }
@@ -528,6 +555,7 @@
   <div class="floral-overlay" id="floralOverlay" aria-hidden="true"></div>
   <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+  <div class="rose-bloom-layer" id="roseBloomLayer" aria-hidden="true"></div>
   <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
 
   <!-- الشاشة الأولى: القفل -->
@@ -612,7 +640,6 @@
       secretWord: "love",
       hint: "تلميح: كلمة بالإنجليزي من 4 حروف 💕",
       defaultDate: "1/1/2027",
-      // تاريخ بداية العلاقة للعداد (عدّله كما تريد بصيغة YYYY-MM-DDTHH:MM:SS)
       startDate: "2024-01-01T00:00:00",
       bgPhoto: "roses.jpg",
       songFile: "song.mp3.m4a",
@@ -636,6 +663,7 @@
     const floralBg = document.getElementById('floralBg');
     const floralSvg = document.getElementById('floralSvg');
     const floralOverlay = document.getElementById('floralOverlay');
+    const roseBloomLayer = document.getElementById('roseBloomLayer');
     const audio = document.getElementById('bgMusic');
     const playPauseBtn = document.getElementById('playPauseBtn');
     const muteBtn = document.getElementById('muteBtn');
@@ -646,17 +674,11 @@
     // عداد مدة العلاقة
     function updateLoveCounter() {
       const start = new Date(CONFIG.startDate).getTime();
-      const now = Date.now();
-      const diff = Math.max(0, now - start);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cntDays').textContent = days;
-      document.getElementById('cntHours').textContent = hours;
-      document.getElementById('cntMins').textContent = mins;
-      document.getElementById('cntSecs').textContent = secs;
+      const diff = Math.max(0, Date.now() - start);
+      document.getElementById('cntDays').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('cntHours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('cntMins').textContent = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById('cntSecs').textContent = Math.floor((diff / 1000) % 60);
     }
     updateLoveCounter();
     setInterval(updateLoveCounter, 1000);
@@ -716,6 +738,82 @@
     }
     buildFlorals();
     window.addEventListener("resize", buildFlorals);
+
+    // رسم وردة جورية حمراء طبيعية متعددة الطبقات للانبثاق
+    function createRoseBloomSVG(size, uid) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="outer_${uid}" cx="45%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#e32645"/>
+              <stop offset="55%" stop-color="#9e0b23"/>
+              <stop offset="100%" stop-color="#4d0310"/>
+            </radialGradient>
+            <radialGradient id="mid_${uid}" cx="40%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ff4d6d"/>
+              <stop offset="65%" stop-color="#b5122b"/>
+              <stop offset="100%" stop-color="#5c0414"/>
+            </radialGradient>
+            <radialGradient id="core_${uid}" cx="45%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#ff758f"/>
+              <stop offset="70%" stop-color="#c91836"/>
+              <stop offset="100%" stop-color="#690517"/>
+            </radialGradient>
+            <linearGradient id="leaf_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3c7a57"/>
+              <stop offset="100%" stop-color="#193b28"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(70,70)">
+            <path d="M-12,18 C-48,14 -64,-12 -52,-32 C-34,-24 -18,-6 -12,18 Z" fill="url(#leaf_${uid})" opacity="0.92"/>
+            <path d="M16,22 C52,20 66,-6 54,-28 C36,-20 20,-2 16,22 Z" fill="url(#leaf_${uid})" opacity="0.92"/>
+            <path d="M0,0 C-36,-42 -58,-12 -46,24 C-34,54 -6,58 0,46 C6,58 34,54 46,24 C58,-12 36,-42 0,0 Z" fill="url(#outer_${uid})"/>
+            <path d="M-44,-8 C-48,-36 -18,-54 6,-42 C-14,-24 -22,-4 -14,24 C-32,20 -42,8 -44,-8 Z" fill="url(#mid_${uid})" opacity="0.95"/>
+            <path d="M44,-8 C48,-36 18,-54 -6,-42 C14,-24 22,-4 14,24 C32,20 42,8 44,-8 Z" fill="url(#mid_${uid})" opacity="0.95"/>
+            <path d="M-26,28 C-34,4 -16,-28 8,-24 C-2,-8 -4,14 4,34 C-8,38 -20,34 -26,28 Z" fill="url(#mid_${uid})"/>
+            <path d="M26,28 C34,4 16,-28 -8,-24 C2,-8 4,14 -4,34 C8,38 20,34 26,28 Z" fill="url(#mid_${uid})"/>
+            <path d="M0,-26 C18,-26 28,-8 22,12 C16,26 -14,26 -20,12 C-25,-4 -16,-26 0,-26 Z" fill="url(#core_${uid})"/>
+            <path d="M-10,6 C-12,-10 4,-18 12,-8 C16,2 4,12 -4,10 C-8,9 -10,8 -10,6 Z" fill="#4f0311" opacity="0.55"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function triggerRoseBurst() {
+      roseBloomLayer.innerHTML = '';
+      const count = CONFIG.isMobile ? 9 : 14;
+      const spread = CONFIG.isMobile ? 150 : 250;
+
+      // وردة جورية مركزية كبيرة تنبثق أولاً
+      const hero = document.createElement('div');
+      hero.className = 'bloom-rose';
+      hero.innerHTML = createRoseBloomSVG(CONFIG.isMobile ? 170 : 220, 'hero');
+      hero.style.setProperty('--tx', '0px');
+      hero.style.setProperty('--ty', '-18px');
+      hero.style.setProperty('--sc', '1.45');
+      hero.style.setProperty('--rot', '18deg');
+      hero.style.setProperty('--dur', '1.35s');
+      hero.style.setProperty('--delay', '0s');
+      roseBloomLayer.appendChild(hero);
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'bloom-rose';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.25 - 0.125);
+        const dist = 75 + Math.random() * spread;
+        const size = 78 + Math.random() * 54;
+        el.innerHTML = createRoseBloomSVG(size, `r${i}_${Date.now().toString(36)}`);
+        el.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+        el.style.setProperty('--ty', (Math.sin(angle) * dist).toFixed(1) + 'px');
+        el.style.setProperty('--sc', (0.8 + Math.random() * 0.7).toFixed(2));
+        el.style.setProperty('--rot', (Math.random() * 110 - 55).toFixed(0) + 'deg');
+        el.style.setProperty('--dur', (1.35 + Math.random() * 0.55).toFixed(2) + 's');
+        el.style.setProperty('--delay', (i * 0.04).toFixed(2) + 's');
+        roseBloomLayer.appendChild(el);
+      }
+
+      setTimeout(() => { roseBloomLayer.innerHTML = ''; }, 2400);
+    }
 
     // تحميل الصور
     function loadImg(imgEl, src, fallbackSrc) {
@@ -851,9 +949,7 @@
 
     function sendLovePulse(e) {
       const rect = e.currentTarget.getBoundingClientRect();
-      const ox = (rect.left + rect.width / 2) + 'px';
-      const oy = (rect.top + rect.height / 2) + 'px';
-      heartBurst(ox, oy, 10, 110);
+      heartBurst((rect.left + rect.width / 2) + 'px', (rect.top + rect.height / 2) + 'px', 10, 110);
     }
 
     // التحقق والانتقال
@@ -871,13 +967,14 @@
     }
 
     function triggerTransition() {
+      triggerRoseBurst();
       heartBurst('50%', '50%', CONFIG.isMobile ? 16 : 26, 260);
       floralOverlay.classList.add('active');
-      for (let i = 0; i < 10; i++) setTimeout(() => spawnPetal(), i * 70);
+      for (let i = 0; i < 16; i++) setTimeout(() => spawnPetal(), i * 55);
       audio.play().catch(() => {});
 
       const lock = document.getElementById('lockScreen');
-      lock.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      lock.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
       lock.style.opacity = 0;
       lock.style.transform = 'scale(0.95)';
       floralBg.classList.add('zoomed');
@@ -889,8 +986,8 @@
         c.classList.remove('hidden');
         c.classList.add('appear');
         showSlide(0, true);
-        setTimeout(() => floralOverlay.classList.remove('active'), 350);
-      }, 600);
+        setTimeout(() => floralOverlay.classList.remove('active'), 480);
+      }, 680);
     }
 
     // تأثير الكتابة التلقائية
