@@ -228,43 +228,78 @@ h1{font-size:55px}
   padding:11px 25px;
   border-radius:30px;
   margin:8px;
+  transition:transform .2s,box-shadow .2s;
 }
 
-.gallery{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:20px;
-}
+.action:hover{transform:translateY(-2px);box-shadow:0 6px 20px #b51c4b55}
 
-.photo-card{
+/* عارض الصور الكبير التلقائي */
+.slideshow-wrap{
   position:relative;
-  height:190px;
-  border-radius:16px;
+  margin-top:18px;
+}
+
+.slideshow-stage{
+  position:relative;
+  width:100%;
+  height:clamp(310px,62vw,480px);
+  border-radius:22px;
   overflow:hidden;
-  border:1px solid #eac28a88;
-  background:linear-gradient(135deg,#380b1b,#1d060f);
+  border:1.5px solid #eac28a99;
+  background:linear-gradient(135deg,#380b1b,#19050d);
+  box-shadow:0 16px 40px #0009;
   cursor:pointer;
+}
+
+.slide-item{
+  position:absolute;
+  inset:0;
   opacity:0;
-  transform:translateY(26px) scale(.94);
-  transition:opacity .65s cubic-bezier(.16,.84,.28,1) var(--reveal-delay,0s),
-              transform .65s cubic-bezier(.16,.84,.28,1) var(--reveal-delay,0s);
+  transform:scale(1.06) translateX(24px);
+  transition:opacity .75s cubic-bezier(.16,.84,.28,1),transform .9s cubic-bezier(.16,.84,.28,1);
+  pointer-events:none;
 }
 
-.photo-card.show{
+.slide-item.active{
   opacity:1;
-  transform:translateY(0) scale(1);
+  transform:scale(1) translateX(0);
+  pointer-events:auto;
 }
 
-.photo-card img{
+.slide-item img{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
-  transition:transform .4s;
 }
 
-.photo-card:hover img{transform:scale(1.04)}
+.slide-overlay{
+  position:absolute;
+  inset-inline:0;
+  bottom:0;
+  padding:28px 18px 16px;
+  background:linear-gradient(to top,#14040ad9,#14040a66 55%,transparent);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:10px;
+}
+
+.slide-caption{
+  font-family:Amiri,serif;
+  font-size:24px;
+  color:#ffe9ef;
+}
+
+.slide-badge{
+  background:#0000007a;
+  border:1px solid #eac28a77;
+  color:#f5d5a0;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:13px;
+  white-space:nowrap;
+}
 
 .photo-fallback{
   height:100%;
@@ -272,18 +307,78 @@ h1{font-size:55px}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  padding:12px;
+  gap:8px;
+  padding:16px;
   color:#f7d9e1;
-  font-size:13px;
+  font-size:14px;
 }
 
-.photo-fallback span{font-size:32px}
+.photo-fallback span{font-size:40px}
+
+.slideshow-controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:14px;
+}
+
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  margin-top:12px;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:999px;
+  background:#ffffff3b;
+  border:none;
+  transition:width .3s,background .3s;
+}
+
+.dot.active{
+  width:26px;
+  background:#f1ce91;
+}
+
+.thumbs{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:8px;
+  margin-top:14px;
+}
+
+.thumb{
+  height:62px;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid #ffffff2b;
+  opacity:.55;
+  transition:opacity .25s,border-color .25s,transform .25s;
+  background:#280814;
+}
+
+.thumb.active{
+  opacity:1;
+  border-color:#f1ce91;
+  transform:translateY(-2px);
+}
+
+.thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
 
 .photo-note{
   font-size:12px;
   color:#e7c5ce;
-  margin-top:12px;
+  margin-top:10px;
 }
 
 .envelope{
@@ -363,8 +458,8 @@ audio{width:100%;margin-top:20px}
 }
 
 .lightbox img{
-  max-width:min(84vw,700px);
-  max-height:85vh;
+  max-width:min(84vw,760px);
+  max-height:86vh;
   border-radius:18px;
   object-fit:contain;
   border:1px solid #eac28a88;
@@ -388,9 +483,10 @@ footer{
   padding:30px;
 }
 
-@media(max-width:500px){
+@media(max-width:560px){
   .counter{grid-template-columns:repeat(2,1fr)}
-  .photo-card{height:150px}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .thumb{height:56px}
 }
 </style>
 </head>
@@ -450,6 +546,23 @@ footer{
   </section>
 
   <section class="card">
+    <h2>صورنا وذكرياتنا 📸</h2>
+    <p class="subtitle">تنقلب تلقائياً صورة وراء صورة — اضغطي على الصورة لتكبيرها</p>
+
+    <div class="slideshow-wrap" id="slideshowWrap">
+      <div class="slideshow-stage" id="slideshowStage" onclick="openLightbox(currentSlide)"></div>
+      <div class="dots" id="slideDots"></div>
+      <div class="slideshow-controls">
+        <button class="action" type="button" onclick="prevSlide()">→ السابقة</button>
+        <button class="action" type="button" id="toggleAutoBtn" onclick="toggleAutoSlide()">⏸ إيقاف التلقائي</button>
+        <button class="action" type="button" onclick="nextSlide()">التالية ←</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <p class="photo-note" id="photoNote"></p>
+  </section>
+
+  <section class="card">
     <h2>افتحي رسالتي السرية 💌</h2>
     <p class="subtitle">اضغطي على الظرف لتكتشفي ما بداخله</p>
 
@@ -465,12 +578,6 @@ footer{
       <br>
       أحبكِ يا غدغودة ❤️🌹
     </div>
-  </section>
-
-  <section class="card">
-    <h2>صورنا وذكرياتنا 📸</h2>
-    <div class="gallery" id="gallery"></div>
-    <p class="photo-note" id="photoNote"></p>
   </section>
 
   <section class="card">
@@ -499,7 +606,7 @@ footer{
 <script>
 const CONFIG = {
   startDate: "2024-01-01T00:00:00",
-  photoStepDelayMs: 550,
+  autoSlideMs: 3500,
   photos: [
     { src: "photos/fcb986f7-12ab-4fe2-b54c-e4706d42a072.jpeg", label: "ذكرى 1" },
     { src: "photos/ee4344c8-2d03-4e21-ab8a-1e0f8311d30d.jpeg", label: "ذكرى 2" },
@@ -565,21 +672,11 @@ function triggerRoseBurst() {
   setTimeout(() => { roseBloomLayer.innerHTML = ""; }, 2300);
 }
 
-let galleryRevealStarted = false;
-function revealPhotosSequentially() {
-  if (galleryRevealStarted) return;
-  galleryRevealStarted = true;
-  const cards = [...document.querySelectorAll(".photo-card")];
-  cards.forEach((card, idx) => {
-    setTimeout(() => card.classList.add("show"), idx * CONFIG.photoStepDelayMs);
-  });
-}
-
 function enterSite(){
   triggerRoseBurst();
   document.getElementById("intro").classList.add("hide");
   document.getElementById("music").play().catch(()=>{});
-  setTimeout(revealPhotosSequentially, 450);
+  startAutoSlide();
 }
 
 const startDate = new Date(CONFIG.startDate);
@@ -625,9 +722,18 @@ function createPetal(){
 }
 setInterval(createPetal, 700);
 
-/* بناء المعرض مع إظهار الصور واحدة وراء الأخرى */
-const galleryEl = document.getElementById("gallery");
-const loadedPhotos = [];
+/* بناء العارض الكبير التلقائي */
+const stageEl = document.getElementById("slideshowStage");
+const dotsEl = document.getElementById("slideDots");
+const thumbsEl = document.getElementById("thumbs");
+const toggleAutoBtn = document.getElementById("toggleAutoBtn");
+const slideItems = [];
+const dotBtns = [];
+const thumbBtns = [];
+const photoSources = new Array(CONFIG.photos.length).fill(null);
+let currentSlide = 0;
+let autoSlideEnabled = true;
+let slideTimer = null;
 let failedCount = 0;
 
 function candidateSources(src){
@@ -638,18 +744,29 @@ function candidateSources(src){
 }
 
 CONFIG.photos.forEach((item, idx) => {
-  const card = document.createElement("div");
-  card.className = "photo-card";
-  card.style.setProperty("--reveal-delay", `${(idx * 0.08).toFixed(2)}s`);
+  const slide = document.createElement("div");
+  slide.className = "slide-item" + (idx === 0 ? " active" : "");
 
   const img = document.createElement("img");
   img.alt = item.label;
   const candidates = candidateSources(item.src);
   let attempt = 0;
 
+  const overlay = document.createElement("div");
+  overlay.className = "slide-overlay";
+  overlay.innerHTML = `<div class="slide-caption">${item.label}</div><div class="slide-badge">${idx + 1} / ${CONFIG.photos.length}</div>`;
+
+  const thumb = document.createElement("button");
+  thumb.type = "button";
+  thumb.className = "thumb" + (idx === 0 ? " active" : "");
+  thumb.title = item.label;
+  const thumbImg = document.createElement("img");
+  thumbImg.alt = item.label;
+
   img.onload = () => {
-    loadedPhotos.push({ src: img.currentSrc || img.src, label: item.label, cardIndex: idx });
-    card.onclick = () => openLightboxByCard(idx);
+    const resolved = img.currentSrc || img.src;
+    photoSources[idx] = resolved;
+    thumbImg.src = resolved;
   };
 
   img.onerror = () => {
@@ -662,49 +779,94 @@ CONFIG.photos.forEach((item, idx) => {
       const fb = document.createElement("div");
       fb.className = "photo-fallback";
       fb.innerHTML = `<span>🌹</span><div>${item.label}</div><small>${item.src}</small>`;
-      card.appendChild(fb);
+      slide.prepend(fb);
+      thumb.innerHTML = "<span>🌹</span>";
       updatePhotoNote();
     }
   };
 
   img.src = candidates[0];
-  card.appendChild(img);
-  galleryEl.appendChild(card);
-});
+  slide.appendChild(img);
+  slide.appendChild(overlay);
+  stageEl.appendChild(slide);
+  slideItems.push(slide);
 
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) {
-      revealPhotosSequentially();
-      io.disconnect();
-    }
-  }, { threshold: 0.25 });
-  io.observe(galleryEl);
-}
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.className = "dot" + (idx === 0 ? " active" : "");
+  dot.ariaLabel = `الانتقال إلى ${item.label}`;
+  dot.onclick = () => goToSlide(idx);
+  dotsEl.appendChild(dot);
+  dotBtns.push(dot);
+
+  thumb.appendChild(thumbImg);
+  thumb.onclick = () => goToSlide(idx);
+  thumbsEl.appendChild(thumb);
+  thumbBtns.push(thumb);
+});
 
 function updatePhotoNote(){
   const note = document.getElementById("photoNote");
-  if (failedCount > 0) {
-    note.textContent = "تلميح: تأكد من وجود ملف HTML في جذر المستودع ومن تطابق أسماء الصور داخل مجلد photos.";
-  } else {
-    note.textContent = "";
-  }
+  note.textContent = failedCount > 0
+    ? "تلميح: تأكد من وجود ملف HTML في جذر المستودع ومن تطابق أسماء الصور داخل مجلد photos."
+    : "";
 }
+
+function goToSlide(idx){
+  currentSlide = (idx + CONFIG.photos.length) % CONFIG.photos.length;
+  slideItems.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  dotBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  thumbBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  if (viewer) renderLightbox();
+  restartAutoSlide();
+}
+
+function nextSlide(){ goToSlide(currentSlide + 1); }
+function prevSlide(){ goToSlide(currentSlide - 1); }
+
+function startAutoSlide(){
+  stopAutoSlide();
+  if (!autoSlideEnabled || viewer) return;
+  slideTimer = setInterval(() => {
+    currentSlide = (currentSlide + 1) % CONFIG.photos.length;
+    slideItems.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+    dotBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+    thumbBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  }, CONFIG.autoSlideMs);
+}
+
+function stopAutoSlide(){
+  if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+}
+
+function restartAutoSlide(){
+  if (autoSlideEnabled) startAutoSlide();
+}
+
+function toggleAutoSlide(){
+  autoSlideEnabled = !autoSlideEnabled;
+  toggleAutoBtn.textContent = autoSlideEnabled ? "⏸ إيقاف التلقائي" : "▶ تشغيل تلقائي";
+  if (autoSlideEnabled) startAutoSlide(); else stopAutoSlide();
+}
+
+const slideshowWrap = document.getElementById("slideshowWrap");
+slideshowWrap.addEventListener("mouseenter", stopAutoSlide);
+slideshowWrap.addEventListener("mouseleave", restartAutoSlide);
+slideshowWrap.addEventListener("touchstart", stopAutoSlide, { passive: true });
+slideshowWrap.addEventListener("touchend", restartAutoSlide, { passive: true });
 
 /* Lightbox */
 let viewer = null;
-let viewerIdx = 0;
 
-function openLightboxByCard(cardIndex){
-  if (!loadedPhotos.length) return;
-  const found = loadedPhotos.findIndex(p => p.cardIndex === cardIndex);
-  viewerIdx = found >= 0 ? found : 0;
+function openLightbox(idx){
+  currentSlide = (idx + CONFIG.photos.length) % CONFIG.photos.length;
+  stopAutoSlide();
   renderLightbox();
 }
 
 function renderLightbox(){
-  const current = loadedPhotos[viewerIdx];
-  if (!current) return;
+  const src = photoSources[currentSlide];
+  if (!src) return;
   if (!viewer) {
     viewer = document.createElement("div");
     viewer.className = "lightbox";
@@ -714,31 +876,26 @@ function renderLightbox(){
       <button type="button" class="lightbox-nav" id="lbNext" aria-label="التالي">←</button>
     `;
     viewer.addEventListener("click", e => { if (e.target === viewer) closeLightbox(); });
-    viewer.querySelector("#lbPrev").addEventListener("click", e => {
-      e.stopPropagation();
-      viewerIdx = (viewerIdx - 1 + loadedPhotos.length) % loadedPhotos.length;
-      renderLightbox();
-    });
-    viewer.querySelector("#lbNext").addEventListener("click", e => {
-      e.stopPropagation();
-      viewerIdx = (viewerIdx + 1) % loadedPhotos.length;
-      renderLightbox();
-    });
+    viewer.querySelector("#lbPrev").addEventListener("click", e => { e.stopPropagation(); prevSlide(); });
+    viewer.querySelector("#lbNext").addEventListener("click", e => { e.stopPropagation(); nextSlide(); });
     document.body.appendChild(viewer);
   }
-  viewer.querySelector("#lbImg").src = current.src;
+  viewer.querySelector("#lbImg").src = src;
 }
 
 function closeLightbox(){
   if (viewer) { viewer.remove(); viewer = null; }
+  restartAutoSlide();
 }
 
 document.addEventListener("keydown", e => {
   if (!viewer) return;
   if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") { viewerIdx = (viewerIdx - 1 + loadedPhotos.length) % loadedPhotos.length; renderLightbox(); }
-  if (e.key === "ArrowLeft") { viewerIdx = (viewerIdx + 1) % loadedPhotos.length; renderLightbox(); }
+  if (e.key === "ArrowRight") prevSlide();
+  if (e.key === "ArrowLeft") nextSlide();
 });
+
+startAutoSlide();
 </script>
 </body>
 </html>
