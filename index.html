@@ -19,6 +19,95 @@ body{
 
 button{font-family:inherit;cursor:pointer}
 
+/* شاشة كلمة السر */
+#lockScreen{
+  position:fixed;
+  inset:0;
+  z-index:250;
+  background:radial-gradient(circle at top,#380b1d,#14040a 72%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+
+#lockScreen.unlocked{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.lock-card{
+  width:min(92%,400px);
+  background:linear-gradient(145deg,#451021dd,#1e0914f0);
+  border:1px solid #cda66a88;
+  border-radius:26px;
+  padding:32px 24px;
+  text-align:center;
+  box-shadow:0 20px 55px #000a;
+}
+
+.lock-icon{font-size:44px;margin-bottom:10px}
+
+.lock-card h2{
+  font-family:Amiri,serif;
+  color:#f1ce91;
+  font-size:34px;
+  margin-bottom:6px;
+}
+
+.lock-sub{
+  color:#f4d9e1;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+.lock-input-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+
+.lock-input{
+  width:100%;
+  padding:13px 16px 13px 46px;
+  border-radius:16px;
+  border:1px solid #eac28a88;
+  background:#14040a;
+  color:#fff;
+  font-size:16px;
+  direction:ltr;
+  text-align:center;
+  outline:none;
+}
+
+.lock-input:focus{border-color:#f5d5a0;box-shadow:0 0 0 3px #c51d4b44}
+
+.toggle-pass{
+  position:absolute;
+  left:10px;
+  background:none;
+  border:none;
+  color:#f5d5a0;
+  font-size:16px;
+  padding:6px;
+}
+
+.lock-error{
+  min-height:24px;
+  color:#ff8fa3;
+  font-size:13px;
+  margin-top:10px;
+}
+
+.shake{animation:shake .35s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
+
 /* طبقة انبثاق الورد الجوري الطبيعي عند فتح الهدية */
 .rose-bloom-layer{
   position:fixed;
@@ -474,6 +563,30 @@ footer{
 
 <body>
 
+<!-- شاشة كلمة السر -->
+<div id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <form class="lock-card" id="lockForm" onsubmit="unlockSite(event)">
+    <div class="lock-icon">🔐</div>
+    <h2 id="lockTitle">الهدية مقفلة</h2>
+    <p class="lock-sub">اكتبي كلمة السر لفتح صفحة غدغودة</p>
+
+    <div class="lock-input-wrap">
+      <input
+        type="password"
+        id="passwordInput"
+        class="lock-input"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+      <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()" aria-label="إظهار أو إخفاء كلمة السر">👁️</button>
+    </div>
+
+    <div class="lock-error" id="lockError"></div>
+    <button type="submit" class="open-btn" style="width:100%;margin-top:4px">دخول ❤️</button>
+  </form>
+</div>
+
 <div class="rose-bloom-layer" id="roseBloomLayer" aria-hidden="true"></div>
 
 <!-- الافتتاحية -->
@@ -586,6 +699,7 @@ footer{
 
 <script>
 const CONFIG = {
+  secretPassword: "love",
   startDate: "2024-01-01T00:00:00",
   autoSlideMs: 3500,
   photos: [
@@ -597,6 +711,31 @@ const CONFIG = {
     { src: "photos/IMG_5460.png", label: "ذكرى 6" }
   ]
 };
+
+function unlockSite(event){
+  event.preventDefault();
+  const input = document.getElementById("passwordInput");
+  const errorEl = document.getElementById("lockError");
+  const card = document.querySelector(".lock-card");
+  const entered = input.value.trim().toLowerCase();
+
+  if (entered === CONFIG.secretPassword.toLowerCase()) {
+    errorEl.textContent = "";
+    document.getElementById("lockScreen").classList.add("unlocked");
+    input.value = "";
+  } else {
+    errorEl.textContent = "كلمة السر غير صحيحة، حاولي مرة أخرى ❤️";
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+    input.select();
+  }
+}
+
+function togglePasswordVisibility(){
+  const input = document.getElementById("passwordInput");
+  input.type = input.type === "password" ? "text" : "password";
+}
 
 const isMobile = window.matchMedia("(max-width: 600px)").matches;
 const roseBloomLayer = document.getElementById("roseBloomLayer");
