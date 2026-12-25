@@ -245,6 +245,15 @@ h1{font-size:55px}
   border:1px solid #eac28a88;
   background:linear-gradient(135deg,#380b1b,#1d060f);
   cursor:pointer;
+  opacity:0;
+  transform:translateY(26px) scale(.94);
+  transition:opacity .65s cubic-bezier(.16,.84,.28,1) var(--reveal-delay,0s),
+              transform .65s cubic-bezier(.16,.84,.28,1) var(--reveal-delay,0s);
+}
+
+.photo-card.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
 }
 
 .photo-card img{
@@ -490,6 +499,7 @@ footer{
 <script>
 const CONFIG = {
   startDate: "2024-01-01T00:00:00",
+  photoStepDelayMs: 550,
   photos: [
     { src: "photos/fcb986f7-12ab-4fe2-b54c-e4706d42a072.jpeg", label: "ذكرى 1" },
     { src: "photos/ee4344c8-2d03-4e21-ab8a-1e0f8311d30d.jpeg", label: "ذكرى 2" },
@@ -555,10 +565,21 @@ function triggerRoseBurst() {
   setTimeout(() => { roseBloomLayer.innerHTML = ""; }, 2300);
 }
 
+let galleryRevealStarted = false;
+function revealPhotosSequentially() {
+  if (galleryRevealStarted) return;
+  galleryRevealStarted = true;
+  const cards = [...document.querySelectorAll(".photo-card")];
+  cards.forEach((card, idx) => {
+    setTimeout(() => card.classList.add("show"), idx * CONFIG.photoStepDelayMs);
+  });
+}
+
 function enterSite(){
   triggerRoseBurst();
   document.getElementById("intro").classList.add("hide");
   document.getElementById("music").play().catch(()=>{});
+  setTimeout(revealPhotosSequentially, 450);
 }
 
 const startDate = new Date(CONFIG.startDate);
@@ -604,7 +625,7 @@ function createPetal(){
 }
 setInterval(createPetal, 700);
 
-/* بناء المعرض مع تجربة امتدادات بديلة وإظهار بطاقة واضحة عند غياب الملف */
+/* بناء المعرض مع إظهار الصور واحدة وراء الأخرى */
 const galleryEl = document.getElementById("gallery");
 const loadedPhotos = [];
 let failedCount = 0;
@@ -619,6 +640,7 @@ function candidateSources(src){
 CONFIG.photos.forEach((item, idx) => {
   const card = document.createElement("div");
   card.className = "photo-card";
+  card.style.setProperty("--reveal-delay", `${(idx * 0.08).toFixed(2)}s`);
 
   const img = document.createElement("img");
   img.alt = item.label;
@@ -649,6 +671,16 @@ CONFIG.photos.forEach((item, idx) => {
   card.appendChild(img);
   galleryEl.appendChild(card);
 });
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) {
+      revealPhotosSequentially();
+      io.disconnect();
+    }
+  }, { threshold: 0.25 });
+  io.observe(galleryEl);
+}
 
 function updatePhotoNote(){
   const note = document.getElementById("photoNote");
