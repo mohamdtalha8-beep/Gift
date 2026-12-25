@@ -2,424 +2,428 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>إلى حبيبتي ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلى غدغودة ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 
-:root {
-  --red: #8d102b;
-  --dark: #19080e;
-  --gold: #e6c58b;
-  --pink: #ffdce5;
-  --glass: rgba(48, 9, 23, 0.72);
+body{
+  background:#17070d;
+  color:white;
+  font-family:Cairo,sans-serif;
+  overflow-x:hidden;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+button{font-family:inherit;cursor:pointer}
+
+/* طبقة انبثاق الورد الجوري الطبيعي عند فتح الهدية */
+.rose-bloom-layer{
+  position:fixed;
+  inset:0;
+  z-index:160;
+  pointer-events:none;
+  overflow:hidden;
 }
 
-body {
-  font-family: 'Cairo', sans-serif;
-  color: white;
-  min-height: 100vh;
-  overflow-x: hidden;
+.bloom-rose{
+  position:absolute;
+  left:50%;
+  top:50%;
+  opacity:0;
+  will-change:transform,opacity;
+  filter:drop-shadow(0 16px 32px rgba(35,0,10,.72));
+  animation:rosePopOut var(--dur,1.5s) cubic-bezier(.14,.86,.24,1) var(--delay,0s) forwards;
+}
+
+@keyframes rosePopOut{
+  0%{transform:translate(-50%,-50%) scale(.08) rotate(calc(var(--rot) * -.5));opacity:0}
+  20%{opacity:1}
+  72%{opacity:.96}
+  100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(var(--sc)) rotate(var(--rot));opacity:0}
+}
+
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:100;
   background:
-    linear-gradient(rgba(18, 4, 10, 0.78), rgba(18, 4, 10, 0.9)),
-    url("https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=2000&q=90")
-    center/cover fixed;
-  transition: transform 1.6s cubic-bezier(.16,.84,.28,1);
+    linear-gradient(#16050be8,#16050bf0),
+    url("https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1600&q=90")
+    center/cover;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  transition:opacity 1.2s,visibility 1.2s,transform 1.2s;
 }
 
-body.zoomed {
-  transform: scale(1.015);
+#intro.hide{
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.05);
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at center, transparent, rgba(0, 0, 0, 0.62));
-  z-index: 0;
+.intro-title{
+  font-family:Amiri,serif;
+  color:#f5d5a0;
+  font-size:25px;
+  opacity:0;
+  animation:appear 2s forwards 1s;
 }
 
-/* طبقة انبثاق الورد الجوري الطبيعي عند فتح القفل */
-.rose-bloom-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  pointer-events: none;
-  overflow: hidden;
+.name{
+  font-family:Amiri,serif;
+  font-size:clamp(55px,12vw,90px);
+  color:#ffb4c4;
+  text-shadow:0 0 30px #c2184b;
+  animation:glow 3s infinite alternate;
 }
 
-.bloom-rose {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  opacity: 0;
-  will-change: transform, opacity;
-  filter: drop-shadow(0 16px 32px rgba(35, 0, 10, 0.72));
-  animation: rosePopOut var(--dur, 1.55s) cubic-bezier(.14,.86,.24,1) var(--delay, 0s) forwards;
+.intro-sub{
+  color:#ffe5ec;
+  margin:15px 0 25px;
+  opacity:0;
+  animation:appear 2s forwards 3s;
 }
 
-@keyframes rosePopOut {
-  0% {
-    transform: translate(-50%, -50%) scale(0.08) rotate(calc(var(--rot) * -0.5));
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 0.96;
-  }
-  100% {
-    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--sc)) rotate(var(--rot));
-    opacity: 0;
-  }
+@keyframes appear{
+  to{opacity:1;transform:translateY(0)}
+  from{opacity:0;transform:translateY(25px)}
 }
 
-.unlock-flash {
-  position: fixed;
-  inset: 0;
-  z-index: 140;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(circle at center, rgba(255, 165, 185, 0.34), rgba(56, 6, 20, 0.85));
-  transition: opacity 0.65s ease;
+@keyframes glow{
+  from{text-shadow:0 0 10px #c2184b}
+  to{text-shadow:0 0 35px #ff416b,0 0 70px #b31342}
 }
 
-.unlock-flash.active {
-  opacity: 1;
+/* الوردة */
+.flower{
+  position:relative;
+  width:150px;
+  height:150px;
+  margin:25px;
+  animation:flowerFloat 4s ease-in-out infinite;
 }
 
-.container {
-  width: min(92%, 850px);
-  margin: auto;
-  padding: 35px 0 65px;
-  text-align: center;
-  position: relative;
-  z-index: 3;
+@keyframes flowerFloat{
+  50%{transform:translateY(-12px)}
 }
 
-h1, h2 {
-  font-family: 'Amiri', serif;
-  color: var(--gold);
+.petal{
+  position:absolute;
+  width:65px;
+  height:85px;
+  left:43px;
+  top:30px;
+  background:linear-gradient(135deg,#ff5277,#8c001e 75%);
+  border-radius:70% 20% 65% 30%;
+  transform-origin:bottom center;
+  opacity:0;
+  box-shadow:inset 3px 4px 12px #ff9aaa55,0 0 12px #8d001e55;
+  animation:bloom 2s forwards;
 }
 
-h1 {
-  font-size: clamp(38px, 8vw, 65px);
-  margin: 20px 0 8px;
-  text-shadow: 0 0 25px #b51d43;
+.petal:nth-child(1){--angle:0deg;animation-delay:.2s}
+.petal:nth-child(2){--angle:60deg;animation-delay:.5s}
+.petal:nth-child(3){--angle:120deg;animation-delay:.8s}
+.petal:nth-child(4){--angle:180deg;animation-delay:1.1s}
+.petal:nth-child(5){--angle:240deg;animation-delay:1.4s}
+.petal:nth-child(6){--angle:300deg;animation-delay:1.7s}
+
+@keyframes bloom{
+  to{opacity:1;transform:rotate(var(--angle,0deg)) scale(1)}
 }
 
-.subtitle {
-  color: #ffe2e9;
-  font-size: 17px;
-  margin-bottom: 30px;
+.center{
+  position:absolute;
+  width:38px;
+  height:38px;
+  background:radial-gradient(#ffb0bd,#a3002b);
+  border-radius:50%;
+  top:60px;
+  left:57px;
+  z-index:5;
+  box-shadow:0 0 20px #ff416b;
 }
 
-.card {
-  background: var(--glass);
-  border: 1px solid rgba(230, 197, 139, 0.4);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 25px;
-  padding: 25px;
-  margin: 22px auto;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+.open-btn{
+  background:linear-gradient(135deg,#c51d4b,#650b25);
+  border:1px solid #eac28a;
+  color:white;
+  padding:14px 35px;
+  border-radius:40px;
+  font-size:17px;
+  margin-top:15px;
+  box-shadow:0 0 25px #b51c4b55;
 }
 
-/* شاشة القفل */
-#lockScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background:
-    linear-gradient(rgba(20, 3, 10, 0.88), rgba(20, 3, 10, 0.95)),
-    url("https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1600&q=85") center/cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  transition: opacity 0.55s ease, transform 0.55s ease;
+/* الموقع */
+.container{
+  width:min(92%,800px);
+  margin:auto;
+  padding:45px 0;
+  text-align:center;
 }
 
-#lockScreen.unlocking {
-  opacity: 0;
-  transform: scale(1.06);
-  pointer-events: none;
+h1,h2{
+  font-family:Amiri,serif;
+  color:#f1ce91;
 }
 
-.lock-box {
-  width: min(100%, 390px);
-  padding: 35px 25px;
-  border-radius: 28px;
-  background: rgba(60, 10, 27, 0.78);
-  border: 1px solid var(--gold);
-  text-align: center;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+h1{font-size:55px}
+
+.card{
+  background:linear-gradient(145deg,#451021bb,#1e0914dd);
+  border:1px solid #cda66a66;
+  border-radius:25px;
+  padding:25px 18px;
+  margin:25px 0;
+  box-shadow:0 15px 45px #0007;
+  backdrop-filter:blur(12px);
 }
 
-.lock-box .rose {
-  font-size: 65px;
-  animation: pulseRose 2.4s ease-in-out infinite;
+.subtitle{color:#f7d9e1;margin:10px}
+
+.counter{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:20px;
 }
 
-@keyframes pulseRose {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+.counter div{
+  background:#ffffff0c;
+  border:1px solid #d5ad7655;
+  padding:13px 4px;
+  border-radius:15px;
 }
 
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 20px 0 12px;
-  border-radius: 15px;
-  border: 1px solid var(--gold);
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  text-align: center;
-  font-size: 17px;
-  outline: none;
-  transition: 0.25s;
+.counter strong{
+  display:block;
+  font-size:25px;
+  color:#f1ce91;
 }
 
-input:focus {
-  box-shadow: 0 0 0 4px rgba(230, 197, 139, 0.22);
+.counter span{font-size:12px;color:#f4d9e1}
+
+.message{
+  font-family:Amiri,serif;
+  font-size:26px;
+  line-height:2;
+  color:#ffe3eb;
+  min-height:100px;
+  display:grid;
+  place-items:center;
 }
 
-input::placeholder {
-  color: #f3cbd5;
+.action{
+  background:linear-gradient(135deg,#b71945,#680b27);
+  border:1px solid #eac28a;
+  color:white;
+  padding:11px 25px;
+  border-radius:30px;
+  margin:8px;
 }
 
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 12px 28px;
-  color: white;
-  background: linear-gradient(135deg, #b51d43, #6c0924);
-  font-family: inherit;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
-  box-shadow: 0 5px 18px rgba(150, 15, 55, 0.3);
+.gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:20px;
 }
 
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(200, 30, 75, 0.5);
+.photo-card{
+  position:relative;
+  height:190px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid #eac28a88;
+  background:linear-gradient(135deg,#380b1b,#1d060f);
+  cursor:pointer;
 }
 
-button:active {
-  transform: scale(0.96);
+.photo-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s;
 }
 
-#error {
-  color: #ffb5c5;
-  margin-top: 12px;
-  min-height: 22px;
-  font-weight: 600;
+.photo-card:hover img{transform:scale(1.04)}
+
+.photo-fallback{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:12px;
+  color:#f7d9e1;
+  font-size:13px;
 }
 
-.shake {
-  animation: shake 0.4s;
+.photo-fallback span{font-size:32px}
+
+.photo-note{
+  font-size:12px;
+  color:#e7c5ce;
+  margin-top:12px;
 }
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
+.envelope{
+  width:180px;
+  height:120px;
+  margin:35px auto 20px;
+  position:relative;
+  background:#9c183a;
+  border-radius:8px;
+  cursor:pointer;
+  box-shadow:0 8px 25px #0007;
 }
 
-/* العداد */
-.counter {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 20px;
+.envelope:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:90px solid transparent;
+  border-right:90px solid transparent;
+  border-top:75px solid #d83d61;
+  transform-origin:top;
+  transition:transform .8s;
+  z-index:3;
 }
 
-.counter div {
-  background: rgba(255, 255, 255, 0.08);
-  padding: 15px 5px;
-  border-radius: 15px;
-  border: 1px solid rgba(230, 197, 139, 0.25);
+.envelope.open:before{transform:rotateX(180deg)}
+
+.envelope:after{
+  content:"❤️";
+  position:absolute;
+  top:42px;
+  left:72px;
+  font-size:35px;
+  z-index:4;
 }
 
-.counter strong {
-  display: block;
-  font-size: 27px;
-  color: var(--gold);
+.letter{
+  display:none;
+  background:#fff0e6;
+  color:#70132c;
+  border-radius:15px;
+  padding:25px;
+  font-family:Amiri,serif;
+  font-size:23px;
+  line-height:1.9;
+  margin-top:15px;
+  animation:appear 1s forwards;
 }
 
-.counter span {
-  font-size: 12px;
-  color: #f8dce3;
+.letter.show{display:block}
+
+audio{width:100%;margin-top:20px}
+
+.petal-fall{
+  position:fixed;
+  top:-30px;
+  z-index:50;
+  pointer-events:none;
+  animation:fall linear forwards;
 }
 
-/* الصور */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 13px;
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(720deg);opacity:0}
 }
 
-.gallery img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 18px;
-  border: 1px solid rgba(230, 197, 139, 0.5);
-  transition: 0.4s;
-  cursor: pointer;
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:#000000f0;
+  z-index:200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:20px;
 }
 
-.gallery img:hover {
-  transform: scale(1.035);
+.lightbox img{
+  max-width:min(84vw,700px);
+  max-height:85vh;
+  border-radius:18px;
+  object-fit:contain;
+  border:1px solid #eac28a88;
 }
 
-/* الرسائل */
-.message {
-  font-family: 'Amiri', serif;
-  font-size: 25px;
-  line-height: 1.9;
-  color: #ffe5eb;
-  min-height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.lightbox-nav{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid #eac28a;
+  background:linear-gradient(135deg,#b71945,#680b27);
+  color:#fff;
+  font-size:20px;
+  flex-shrink:0;
 }
 
-.message-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 15px;
+footer{
+  font-family:Amiri,serif;
+  font-size:25px;
+  color:#f1ce91;
+  padding:30px;
 }
 
-/* مشغل الموسيقى */
-.music {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  align-items: center;
-}
-
-audio {
-  width: 100%;
-  max-width: 400px;
-}
-
-/* البتلات المتساقطة */
-.petal {
-  position: fixed;
-  top: -40px;
-  z-index: 2;
-  pointer-events: none;
-  animation: fall linear forwards;
-  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(700deg);
-    opacity: 0.1;
-  }
-}
-
-.rose-decoration {
-  font-size: 32px;
-  margin: 8px;
-  filter: drop-shadow(0 0 10px #b51d43);
-}
-
-footer {
-  margin-top: 35px;
-  color: #eac4ce;
-  font-family: 'Amiri', serif;
-  font-size: 22px;
-}
-
-/* Lightbox للتنقل بين الصور */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.94);
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 20px;
-}
-
-.lightbox img {
-  max-width: min(85vw, 720px);
-  max-height: 86vh;
-  border-radius: 18px;
-  object-fit: contain;
-  border: 1px solid rgba(230, 197, 139, 0.45);
-}
-
-.lightbox-nav {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-@media (max-width: 500px) {
-  .counter { grid-template-columns: repeat(2, 1fr); }
-  .gallery img { height: 155px; }
-  .card { padding: 20px 15px; }
-  .lightbox-nav { width: 40px; height: 40px; font-size: 16px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .petal, .bloom-rose, .lock-box .rose { animation: none !important; }
+@media(max-width:500px){
+  .counter{grid-template-columns:repeat(2,1fr)}
+  .photo-card{height:150px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="unlock-flash" id="unlockFlash" aria-hidden="true"></div>
 <div class="rose-bloom-layer" id="roseBloomLayer" aria-hidden="true"></div>
 
-<!-- شاشة كلمة السر -->
-<div id="lockScreen">
-  <div class="lock-box" id="lockBox">
-    <div class="rose">🌹</div>
-    <h2 style="font-size:32px">رسالة خاصة لكِ</h2>
-    <p style="color:#f7d8e1;margin-top:10px">
-      هذا المكان صُنع لأجلكِ يا أجمل أقداري
-    </p>
-    <input type="password" id="password" placeholder="أدخلي كلمة السر" autocomplete="off">
-    <button type="button" onclick="unlock()">افتحي قلبي ❤️</button>
-    <p id="error"></p>
+<!-- الافتتاحية -->
+<section id="intro">
+  <div class="intro-title">إلى أجمل فتاة في العالم</div>
+
+  <div class="flower">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="center"></div>
   </div>
-</div>
+
+  <div class="name">غدغودة ❤️</div>
+
+  <div class="intro-sub">
+    هذه الوردة تشبهكِ... جميلة ولا تشبه أحداً
+  </div>
+
+  <button class="open-btn" type="button" onclick="enterSite()">
+    افتحي هديتكِ 🌹
+  </button>
+</section>
 
 <main class="container">
-  <div class="rose-decoration">🌹 🌹 🌹</div>
-  <h1>إلى حبيبتي ❤️</h1>
-  <p class="subtitle">
-    أنتِ أجمل حكاية كتبها القدر في حياتي
-  </p>
+  <div style="font-size:35px">🌹❤️🌹</div>
+  <h1>غدغودة</h1>
+  <p class="subtitle">أنتِ أجمل صدفة وأحلى قدر في حياتي</p>
 
   <section class="card">
-    <h2 style="font-size:32px">كل لحظة معكِ عمر جميل</h2>
-    <p style="margin-top:10px;color:#f5dce2">
-      منذ أن بدأت حكايتنا، أصبح للحياة معنى أجمل.
-    </p>
+    <h2>حكايتنا الجميلة ❤️</h2>
+    <p class="subtitle">كل ثانية معكِ تستحق أن تُحسب</p>
+
     <div class="counter">
       <div><strong id="days">0</strong><span>يوم</span></div>
       <div><strong id="hours">0</strong><span>ساعة</span></div>
@@ -429,66 +433,74 @@ footer {
   </section>
 
   <section class="card">
-    <h2 style="font-size:34px">كلمات من قلبي 💌</h2>
-    <div class="message" id="message"></div>
-    <div class="message-buttons">
-      <button type="button" onclick="previousMessage()">السابق</button>
-      <button type="button" onclick="nextMessage()">رسالة أخرى ❤️</button>
+    <h2>رسائل إلى غدغودة 💌</h2>
+    <div class="message" id="message">
+      يا غدغودة، أنتِ أجمل من كل الكلام.
+    </div>
+    <button class="action" type="button" onclick="nextMessage()">رسالة جديدة ❤️</button>
+  </section>
+
+  <section class="card">
+    <h2>افتحي رسالتي السرية 💌</h2>
+    <p class="subtitle">اضغطي على الظرف لتكتشفي ما بداخله</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+    <div class="letter" id="letter">
+      إلى غدغودة حبيبتي...
+      <br>
+      لو أهديتكِ عمري لن يكفيكِ،
+      ولو كتبتُ لكِ ألف رسالة لن أستطيع وصف مكانتكِ في قلبي.
+      <br>
+      أنتِ وردتي الجميلة، وأمنيتي التي أتمنى أن تبقى معي إلى الأبد.
+      <br>
+      أحبكِ يا غدغودة ❤️🌹
     </div>
   </section>
 
   <section class="card">
-    <h2 style="font-size:34px">ذكرياتنا الجميلة 📸</h2>
-    <p style="color:#f5dce2;margin:10px 0 20px">
-      كل صورة تحمل ذكرى لا تُنسى
+    <h2>صورنا وذكرياتنا 📸</h2>
+    <div class="gallery" id="gallery"></div>
+    <p class="photo-note" id="photoNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>أغنيتكِ يا غدغودة 🎵</h2>
+    <p class="subtitle">هذه الأغنية أهديها لقلبكِ</p>
+    <audio id="music" controls loop preload="metadata">
+      <source src="song.mp3.m4a" type="audio/mp4">
+    </audio>
+  </section>
+
+  <section class="card">
+    <div style="font-size:55px">🌹</div>
+    <h2 style="font-size:38px">أحبكِ يا غدغودة</h2>
+    <p class="message">
+      مهما مرّ العمر، ستبقين أجمل وردة في بستان قلبي.
+      <br>
+      وكل عام وأنتِ حبيبتي ونبض قلبي.
     </p>
-    <div class="gallery" id="gallery">
-      <img src="photos/1.jpg" alt="ذكرياتنا">
-      <img src="photos/2.jpg" alt="ذكرياتنا">
-      <img src="photos/3.jpg" alt="ذكرياتنا">
-      <img src="photos/4.jpg" alt="ذكرياتنا">
-    </div>
-  </section>
-
-  <section class="card">
-    <h2 style="font-size:34px">أغنية أهديها لكِ 🎵</h2>
-    <div class="music">
-      <div style="font-size:45px">🎶</div>
-      <p style="color:#f5dce2">
-        لأن كل أغنية جميلة تذكرني بكِ
-      </p>
-      <audio id="bgAudio" controls loop preload="metadata">
-        <source src="song.mp3.m4a" type="audio/mp4">
-        متصفحك لا يدعم تشغيل الصوت.
-      </audio>
-    </div>
-  </section>
-
-  <section class="card">
-    <div style="font-size:45px">🌹</div>
-    <h2 style="font-size:35px">أحبكِ</h2>
-    <p style="font-family:'Amiri';font-size:25px;line-height:1.9;color:#ffe4eb">
-      لو كان الحب وردة، لكنتِ أجمل بستان.
-      ولو كان العمر لحظة، لاخترت أن أقضيها معكِ.
-      أنتِ لستِ مجرد حبيبة، أنتِ عالمي كله.
-    </p>
-    <div class="rose-decoration">🌹 ❤️ 🌹</div>
   </section>
 
   <footer>
-    صُنع بكل الحب لأجلكِ ❤️
+    صُنع بكل الحب لأجلكِ يا غدغودة ❤️
   </footer>
 </main>
 
 <script>
-const correctPassword = "love";
-const startDate = new Date("2024-01-01T00:00:00");
+const CONFIG = {
+  startDate: "2024-01-01T00:00:00",
+  photos: [
+    { src: "photos/1.jpg", label: "ذكرى 1" },
+    { src: "photos/2.jpg", label: "ذكرى 2" },
+    { src: "photos/3.jpg", label: "ذكرى 3" },
+    { src: "photos/4.jpg", label: "ذكرى 4" }
+  ]
+};
+
 const isMobile = window.matchMedia("(max-width: 600px)").matches;
 const roseBloomLayer = document.getElementById("roseBloomLayer");
-const unlockFlash = document.getElementById("unlockFlash");
-const bgAudio = document.getElementById("bgAudio");
 
-/* رسم وردة جورية حمراء طبيعية متعددة الطبقات */
 function createRoseBloomSVG(size, uid) {
   return `
     <svg width="${size}" height="${size}" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
@@ -508,21 +520,12 @@ function createRoseBloomSVG(size, uid) {
           <stop offset="70%" stop-color="#c91836"/>
           <stop offset="100%" stop-color="#690517"/>
         </radialGradient>
-        <linearGradient id="leaf_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#3c7a57"/>
-          <stop offset="100%" stop-color="#193b28"/>
-        </linearGradient>
       </defs>
       <g transform="translate(70,70)">
-        <path d="M-12,18 C-48,14 -64,-12 -52,-32 C-34,-24 -18,-6 -12,18 Z" fill="url(#leaf_${uid})" opacity="0.92"/>
-        <path d="M16,22 C52,20 66,-6 54,-28 C36,-20 20,-2 16,22 Z" fill="url(#leaf_${uid})" opacity="0.92"/>
         <path d="M0,0 C-36,-42 -58,-12 -46,24 C-34,54 -6,58 0,46 C6,58 34,54 46,24 C58,-12 36,-42 0,0 Z" fill="url(#outer_${uid})"/>
-        <path d="M-44,-8 C-48,-36 -18,-54 6,-42 C-14,-24 -22,-4 -14,24 C-32,20 -42,8 -44,-8 Z" fill="url(#mid_${uid})" opacity="0.95"/>
-        <path d="M44,-8 C48,-36 18,-54 -6,-42 C14,-24 22,-4 14,24 C32,20 42,8 44,-8 Z" fill="url(#mid_${uid})" opacity="0.95"/>
-        <path d="M-26,28 C-34,4 -16,-28 8,-24 C-2,-8 -4,14 4,34 C-8,38 -20,34 -26,28 Z" fill="url(#mid_${uid})"/>
-        <path d="M26,28 C34,4 16,-28 -8,-24 C2,-8 4,14 -4,34 C8,38 20,34 26,28 Z" fill="url(#mid_${uid})"/>
+        <path d="M-44,-8 C-48,-36 -18,-54 6,-42 C-14,-24 -22,-4 -14,24 C-32,20 -42,8 -44,-8 Z" fill="url(#mid_${uid})"/>
+        <path d="M44,-8 C48,-36 18,-54 -6,-42 C14,-24 22,-4 14,24 C32,20 42,8 44,-8 Z" fill="url(#mid_${uid})"/>
         <path d="M0,-26 C18,-26 28,-8 22,12 C16,26 -14,26 -20,12 C-25,-4 -16,-26 0,-26 Z" fill="url(#core_${uid})"/>
-        <path d="M-10,6 C-12,-10 4,-18 12,-8 C16,2 4,12 -4,10 C-8,9 -10,8 -10,6 Z" fill="#4f0311" opacity="0.55"/>
       </g>
     </svg>
   `;
@@ -531,179 +534,176 @@ function createRoseBloomSVG(size, uid) {
 function triggerRoseBurst() {
   roseBloomLayer.innerHTML = "";
   const count = isMobile ? 9 : 14;
-  const spread = isMobile ? 160 : 270;
-
-  const hero = document.createElement("div");
-  hero.className = "bloom-rose";
-  hero.innerHTML = createRoseBloomSVG(isMobile ? 175 : 230, "hero");
-  hero.style.setProperty("--tx", "0px");
-  hero.style.setProperty("--ty", "-16px");
-  hero.style.setProperty("--sc", "1.45");
-  hero.style.setProperty("--rot", "18deg");
-  hero.style.setProperty("--dur", "1.4s");
-  hero.style.setProperty("--delay", "0s");
-  roseBloomLayer.appendChild(hero);
+  const spread = isMobile ? 160 : 260;
 
   for (let i = 0; i < count; i++) {
     const el = document.createElement("div");
     el.className = "bloom-rose";
     const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.25 - 0.125);
-    const dist = 75 + Math.random() * spread;
-    const size = 80 + Math.random() * 54;
-    el.innerHTML = createRoseBloomSVG(size, `r${i}_${Date.now().toString(36)}`);
+    const dist = 70 + Math.random() * spread;
+    el.innerHTML = createRoseBloomSVG(82 + Math.random() * 52, `r${i}_${Date.now().toString(36)}`);
     el.style.setProperty("--tx", (Math.cos(angle) * dist).toFixed(1) + "px");
     el.style.setProperty("--ty", (Math.sin(angle) * dist).toFixed(1) + "px");
-    el.style.setProperty("--sc", (0.82 + Math.random() * 0.68).toFixed(2));
+    el.style.setProperty("--sc", (0.85 + Math.random() * 0.65).toFixed(2));
     el.style.setProperty("--rot", (Math.random() * 110 - 55).toFixed(0) + "deg");
-    el.style.setProperty("--dur", (1.35 + Math.random() * 0.55).toFixed(2) + "s");
-    el.style.setProperty("--delay", (i * 0.04).toFixed(2) + "s");
+    el.style.setProperty("--dur", (1.35 + Math.random() * 0.5).toFixed(2) + "s");
+    el.style.setProperty("--delay", (i * 0.035).toFixed(2) + "s");
     roseBloomLayer.appendChild(el);
   }
-
-  setTimeout(() => { roseBloomLayer.innerHTML = ""; }, 2400);
+  setTimeout(() => { roseBloomLayer.innerHTML = ""; }, 2300);
 }
 
-function unlock() {
-  const entered = document.getElementById("password").value.trim().toLowerCase();
-  const errorEl = document.getElementById("error");
-  const lockScreen = document.getElementById("lockScreen");
-  const lockBox = document.getElementById("lockBox");
-
-  if (entered === correctPassword) {
-    errorEl.textContent = "";
-    triggerRoseBurst();
-    unlockFlash.classList.add("active");
-    document.body.classList.add("zoomed");
-    lockScreen.classList.add("unlocking");
-    bgAudio.play().catch(() => {});
-
-    for (let i = 0; i < 14; i++) {
-      setTimeout(createPetal, i * 55);
-    }
-
-    setTimeout(() => {
-      lockScreen.style.display = "none";
-      setTimeout(() => unlockFlash.classList.remove("active"), 450);
-    }, 620);
-  } else {
-    errorEl.textContent = "كلمة السر غير صحيحة، حاولي مرة أخرى ❤️";
-    lockBox.classList.remove("shake");
-    void lockBox.offsetWidth;
-    lockBox.classList.add("shake");
-  }
+function enterSite(){
+  triggerRoseBurst();
+  document.getElementById("intro").classList.add("hide");
+  document.getElementById("music").play().catch(()=>{});
 }
 
-document.getElementById("password").addEventListener("keypress", e => {
-  if (e.key === "Enter") unlock();
-});
-
-function updateCounter() {
-  const difference = Math.max(0, Date.now() - startDate.getTime());
-  document.getElementById("days").textContent = Math.floor(difference / 86400000);
-  document.getElementById("hours").textContent = Math.floor((difference % 86400000) / 3600000);
-  document.getElementById("minutes").textContent = Math.floor((difference % 3600000) / 60000);
-  document.getElementById("seconds").textContent = Math.floor((difference % 60000) / 1000);
+const startDate = new Date(CONFIG.startDate);
+function updateCounter(){
+  const diff = Math.max(0, Date.now() - startDate.getTime());
+  document.getElementById("days").textContent = Math.floor(diff / 86400000);
+  document.getElementById("hours").textContent = Math.floor(diff % 86400000 / 3600000);
+  document.getElementById("minutes").textContent = Math.floor(diff % 3600000 / 60000);
+  document.getElementById("seconds").textContent = Math.floor(diff % 60000 / 1000);
 }
 setInterval(updateCounter, 1000);
 updateCounter();
 
 const messages = [
-  "أنتِ أجمل من أن تصفكِ الكلمات.",
-  "وجودكِ في حياتي هو أجمل هدية.",
-  "أحبكِ اليوم أكثر من الأمس، وأقل من الغد.",
-  "لو عاد بي الزمن، لاخترتكِ في كل مرة.",
-  "أنتِ وردتي الحمراء وسط كل هذا العالم.",
-  "كل الطرق الجميلة في حياتي تبدأ بكِ.",
-  "أريدكِ معي في كل تفاصيل عمري."
+  "يا غدغودة، أنتِ أجمل من كل الكلام ❤️",
+  "ضحكتكِ هي الشيء الذي يجعل يومي أجمل.",
+  "أنتِ وردة لا تذبل مهما مرّ الزمن 🌹",
+  "لو عاد بي الزمن لاخترتكِ من جديد.",
+  "قلبي اختاركِ، ولن يختار غيركِ.",
+  "أنتِ أجمل حكاية في حياتي.",
+  "أحبكِ أكثر مما تتخيلين يا غدغودة."
 ];
-
-let messageIndex = 0;
-let typeTimer = null;
-
-function showMessage() {
-  const el = document.getElementById("message");
-  const text = messages[messageIndex];
-  if (typeTimer) clearInterval(typeTimer);
-  el.textContent = "";
-  let i = 0;
-  typeTimer = setInterval(() => {
-    el.textContent += text.charAt(i++);
-    if (i >= text.length) clearInterval(typeTimer);
-  }, 24);
-}
-showMessage();
-
-function nextMessage() {
-  messageIndex = (messageIndex + 1) % messages.length;
-  showMessage();
+let index = 0;
+function nextMessage(){
+  index = (index + 1) % messages.length;
+  document.getElementById("message").textContent = messages[index];
 }
 
-function previousMessage() {
-  messageIndex = (messageIndex - 1 + messages.length) % messages.length;
-  showMessage();
+function openLetter(){
+  document.getElementById("envelope").classList.toggle("open");
+  document.getElementById("letter").classList.toggle("show");
 }
 
-const petals = ["🌹", "🌸", "❤️", "🌺"];
-function createPetal() {
-  if (document.querySelectorAll(".petal").length > (isMobile ? 16 : 28)) return;
-  const petal = document.createElement("div");
-  petal.className = "petal";
-  petal.textContent = petals[Math.floor(Math.random() * petals.length)];
-  petal.style.left = Math.random() * 100 + "vw";
-  petal.style.fontSize = (15 + Math.random() * 17) + "px";
-  petal.style.animationDuration = (7 + Math.random() * 8) + "s";
-  document.body.appendChild(petal);
-  setTimeout(() => petal.remove(), 16000);
+function createPetal(){
+  const p = document.createElement("div");
+  p.className = "petal-fall";
+  p.textContent = ["🌹","🌸","❤️","🌺"][Math.floor(Math.random()*4)];
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.fontSize = (15 + Math.random() * 18) + "px";
+  p.style.animationDuration = (7 + Math.random() * 7) + "s";
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 15000);
 }
-setInterval(createPetal, 650);
+setInterval(createPetal, 700);
 
-/* Lightbox للتنقل بين الصور مع Escape والأسهم */
-const galleryImgs = [...document.querySelectorAll(".gallery img")];
-let currentImgIndex = 0;
-let activeViewer = null;
+/* بناء المعرض مع تجربة امتدادات بديلة وإظهار بطاقة واضحة عند غياب الملف */
+const galleryEl = document.getElementById("gallery");
+const loadedPhotos = [];
+let failedCount = 0;
 
-function openLightbox(idx) {
-  currentImgIndex = (idx + galleryImgs.length) % galleryImgs.length;
-  if (!activeViewer) {
-    activeViewer = document.createElement("div");
-    activeViewer.className = "lightbox";
-    activeViewer.innerHTML = `
+function candidateSources(src){
+  const match = src.match(/^(.*)\.(jpg|jpeg|png|webp)$/i);
+  if (!match) return [src];
+  const base = match[1];
+  return [src, `${base}.jpeg`, `${base}.JPG`, `${base}.png`, `${base}.webp`];
+}
+
+CONFIG.photos.forEach((item, idx) => {
+  const card = document.createElement("div");
+  card.className = "photo-card";
+
+  const img = document.createElement("img");
+  img.alt = item.label;
+  const candidates = candidateSources(item.src);
+  let attempt = 0;
+
+  img.onload = () => {
+    loadedPhotos.push({ src: img.currentSrc || img.src, label: item.label, cardIndex: idx });
+    card.onclick = () => openLightboxByCard(idx);
+  };
+
+  img.onerror = () => {
+    attempt++;
+    if (attempt < candidates.length) {
+      img.src = candidates[attempt];
+    } else {
+      failedCount++;
+      img.remove();
+      const fb = document.createElement("div");
+      fb.className = "photo-fallback";
+      fb.innerHTML = `<span>🌹</span><div>${item.label}</div><small>${item.src}</small>`;
+      card.appendChild(fb);
+      updatePhotoNote();
+    }
+  };
+
+  img.src = candidates[0];
+  card.appendChild(img);
+  galleryEl.appendChild(card);
+});
+
+function updatePhotoNote(){
+  const note = document.getElementById("photoNote");
+  if (failedCount > 0) {
+    note.textContent = "تلميح: تأكد من وجود مجلد photos بجانب ملف HTML بنفس أسماء الصور وامتداداتها (أو ضع روابط مباشرة داخل CONFIG.photos).";
+  } else {
+    note.textContent = "";
+  }
+}
+
+/* Lightbox */
+let viewer = null;
+let viewerIdx = 0;
+
+function openLightboxByCard(cardIndex){
+  if (!loadedPhotos.length) return;
+  const found = loadedPhotos.findIndex(p => p.cardIndex === cardIndex);
+  viewerIdx = found >= 0 ? found : 0;
+  renderLightbox();
+}
+
+function renderLightbox(){
+  const current = loadedPhotos[viewerIdx];
+  if (!current) return;
+  if (!viewer) {
+    viewer = document.createElement("div");
+    viewer.className = "lightbox";
+    viewer.innerHTML = `
       <button type="button" class="lightbox-nav" id="lbPrev" aria-label="السابق">→</button>
       <img id="lbImg" alt="ذكرياتنا">
       <button type="button" class="lightbox-nav" id="lbNext" aria-label="التالي">←</button>
     `;
-    activeViewer.addEventListener("click", e => {
-      if (e.target === activeViewer) closeLightbox();
-    });
-    activeViewer.querySelector("#lbPrev").addEventListener("click", e => {
+    viewer.addEventListener("click", e => { if (e.target === viewer) closeLightbox(); });
+    viewer.querySelector("#lbPrev").addEventListener("click", e => {
       e.stopPropagation();
-      openLightbox(currentImgIndex - 1);
+      viewerIdx = (viewerIdx - 1 + loadedPhotos.length) % loadedPhotos.length;
+      renderLightbox();
     });
-    activeViewer.querySelector("#lbNext").addEventListener("click", e => {
+    viewer.querySelector("#lbNext").addEventListener("click", e => {
       e.stopPropagation();
-      openLightbox(currentImgIndex + 1);
+      viewerIdx = (viewerIdx + 1) % loadedPhotos.length;
+      renderLightbox();
     });
-    document.body.appendChild(activeViewer);
+    document.body.appendChild(viewer);
   }
-  activeViewer.querySelector("#lbImg").src = galleryImgs[currentImgIndex].src;
+  viewer.querySelector("#lbImg").src = current.src;
 }
 
-function closeLightbox() {
-  if (activeViewer) {
-    activeViewer.remove();
-    activeViewer = null;
-  }
+function closeLightbox(){
+  if (viewer) { viewer.remove(); viewer = null; }
 }
-
-galleryImgs.forEach((img, idx) => {
-  img.addEventListener("click", () => openLightbox(idx));
-});
 
 document.addEventListener("keydown", e => {
-  if (!activeViewer) return;
+  if (!viewer) return;
   if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") openLightbox(currentImgIndex - 1);
-  if (e.key === "ArrowLeft") openLightbox(currentImgIndex + 1);
+  if (e.key === "ArrowRight") { viewerIdx = (viewerIdx - 1 + loadedPhotos.length) % loadedPhotos.length; renderLightbox(); }
+  if (e.key === "ArrowLeft") { viewerIdx = (viewerIdx + 1) % loadedPhotos.length; renderLightbox(); }
 });
 </script>
 </body>
