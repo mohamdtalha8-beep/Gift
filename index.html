@@ -175,7 +175,20 @@ h1,h2{
   color:#f1ce91;
 }
 
-h1{font-size:55px}
+h1{font-size:55px;line-height:1.1}
+
+.hero-date{
+  display:inline-block;
+  margin:6px auto 4px;
+  padding:4px 16px;
+  border-radius:999px;
+  border:1px solid #eac28a77;
+  background:#ffffff0d;
+  color:#f5d5a0;
+  font-size:15px;
+  letter-spacing:.5px;
+  direction:ltr;
+}
 
 .card{
   background:linear-gradient(145deg,#451021bb,#1e0914dd);
@@ -345,36 +358,6 @@ h1{font-size:55px}
   background:#f1ce91;
 }
 
-.thumbs{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:8px;
-  margin-top:14px;
-}
-
-.thumb{
-  height:62px;
-  border-radius:12px;
-  overflow:hidden;
-  border:1.5px solid #ffffff2b;
-  opacity:.55;
-  transition:opacity .25s,border-color .25s,transform .25s;
-  background:#280814;
-}
-
-.thumb.active{
-  opacity:1;
-  border-color:#f1ce91;
-  transform:translateY(-2px);
-}
-
-.thumb img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
 .photo-note{
   font-size:12px;
   color:#e7c5ce;
@@ -485,8 +468,6 @@ footer{
 
 @media(max-width:560px){
   .counter{grid-template-columns:repeat(2,1fr)}
-  .thumbs{grid-template-columns:repeat(3,1fr)}
-  .thumb{height:56px}
 }
 </style>
 </head>
@@ -523,6 +504,7 @@ footer{
 <main class="container">
   <div style="font-size:35px">🌹❤️🌹</div>
   <h1>غدغودة</h1>
+  <div class="hero-date">1/1/2027</div>
   <p class="subtitle">أنتِ أجمل صدفة وأحلى قدر في حياتي</p>
 
   <section class="card">
@@ -557,7 +539,6 @@ footer{
         <button class="action" type="button" id="toggleAutoBtn" onclick="toggleAutoSlide()">⏸ إيقاف التلقائي</button>
         <button class="action" type="button" onclick="nextSlide()">التالية ←</button>
       </div>
-      <div class="thumbs" id="thumbs"></div>
     </div>
     <p class="photo-note" id="photoNote"></p>
   </section>
@@ -725,11 +706,9 @@ setInterval(createPetal, 700);
 /* بناء العارض الكبير التلقائي */
 const stageEl = document.getElementById("slideshowStage");
 const dotsEl = document.getElementById("slideDots");
-const thumbsEl = document.getElementById("thumbs");
 const toggleAutoBtn = document.getElementById("toggleAutoBtn");
 const slideItems = [];
 const dotBtns = [];
-const thumbBtns = [];
 const photoSources = new Array(CONFIG.photos.length).fill(null);
 let currentSlide = 0;
 let autoSlideEnabled = true;
@@ -756,17 +735,8 @@ CONFIG.photos.forEach((item, idx) => {
   overlay.className = "slide-overlay";
   overlay.innerHTML = `<div class="slide-caption">${item.label}</div><div class="slide-badge">${idx + 1} / ${CONFIG.photos.length}</div>`;
 
-  const thumb = document.createElement("button");
-  thumb.type = "button";
-  thumb.className = "thumb" + (idx === 0 ? " active" : "");
-  thumb.title = item.label;
-  const thumbImg = document.createElement("img");
-  thumbImg.alt = item.label;
-
   img.onload = () => {
-    const resolved = img.currentSrc || img.src;
-    photoSources[idx] = resolved;
-    thumbImg.src = resolved;
+    photoSources[idx] = img.currentSrc || img.src;
   };
 
   img.onerror = () => {
@@ -780,7 +750,6 @@ CONFIG.photos.forEach((item, idx) => {
       fb.className = "photo-fallback";
       fb.innerHTML = `<span>🌹</span><div>${item.label}</div><small>${item.src}</small>`;
       slide.prepend(fb);
-      thumb.innerHTML = "<span>🌹</span>";
       updatePhotoNote();
     }
   };
@@ -798,11 +767,6 @@ CONFIG.photos.forEach((item, idx) => {
   dot.onclick = () => goToSlide(idx);
   dotsEl.appendChild(dot);
   dotBtns.push(dot);
-
-  thumb.appendChild(thumbImg);
-  thumb.onclick = () => goToSlide(idx);
-  thumbsEl.appendChild(thumb);
-  thumbBtns.push(thumb);
 });
 
 function updatePhotoNote(){
@@ -816,7 +780,6 @@ function goToSlide(idx){
   currentSlide = (idx + CONFIG.photos.length) % CONFIG.photos.length;
   slideItems.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
   dotBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
-  thumbBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
   if (viewer) renderLightbox();
   restartAutoSlide();
 }
@@ -831,7 +794,6 @@ function startAutoSlide(){
     currentSlide = (currentSlide + 1) % CONFIG.photos.length;
     slideItems.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
     dotBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
-    thumbBtns.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
   }, CONFIG.autoSlideMs);
 }
 
