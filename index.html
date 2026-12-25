@@ -491,10 +491,10 @@ footer{
 const CONFIG = {
   startDate: "2024-01-01T00:00:00",
   photos: [
-    { src: "photos/1.jpg", label: "ذكرى 1" },
-    { src: "photos/2.jpg", label: "ذكرى 2" },
-    { src: "photos/3.jpg", label: "ذكرى 3" },
-    { src: "photos/4.jpg", label: "ذكرى 4" }
+    { src: "photos/IMG_3035.jpeg", label: "ذكرى 1" },
+    { src: "photos/IMG_3038.png", label: "ذكرى 2" },
+    { src: "photos/IMG_5460.png", label: "ذكرى 3" },
+    { src: "photos/764fe7f1-0e15-487e-b7f4-4b33ba-REPLACE-WITH-FULL-NAME", label: "ذكرى 4" }
   ]
 };
 
@@ -651,7 +651,7 @@ CONFIG.photos.forEach((item, idx) => {
 function updatePhotoNote(){
   const note = document.getElementById("photoNote");
   if (failedCount > 0) {
-    note.textContent = "تلميح: تأكد من وجود مجلد photos بجانب ملف HTML بنفس أسماء الصور وامتداداتها (أو ضع روابط مباشرة داخل CONFIG.photos).";
+    note.textContent = "تلميح: استبدل العنصر الرابع في CONFIG.photos بالاسم الكامل الحقيقي لملف 764fe7f1 من GitHub وتأكد من وجود ملفات الصور في مجلد photos.";
   } else {
     note.textContent = "";
   }
